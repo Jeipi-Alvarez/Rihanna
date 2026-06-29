@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <!-- Outer Gold Sun Rays -->
+  <g fill="#F5B041">
+    <!-- Straight/pointed rays and wavy rays alternating -->
+    <!-- Ray 1 (Top) -->
+    <path d="M100 15 C96 35 104 35 100 60 C96 35 104 35 100 15 Z" />
+    <!-- Ray 2 (Top Right Wavy) -->
+    <path d="M100 60 C118 48 128 35 140 28 C130 42 122 55 100 60 Z" />
+    <!-- Ray 3 (Right) -->
+    <path d="M140 100 C165 96 165 104 185 100 C165 96 165 104 140 100 Z" />
+    <!-- Ray 4 (Bottom Right Wavy) -->
+    <path d="M100 140 C122 145 130 158 140 172 C128 165 118 152 100 140 Z" />
+    <!-- Ray 5 (Bottom) -->
+    <path d="M100 185 C104 165 96 165 100 140 C104 165 96 165 100 185 Z" />
+    <!-- Ray 6 (Bottom Left Wavy) -->
+    <path d="M100 140 C82 152 72 165 60 172 C70 158 78 145 100 140 Z" />
+    <!-- Ray 7 (Left) -->
+    <path d="M60 100 C35 104 35 96 15 100 C35 104 35 96 60 100 Z" />
+    <!-- Ray 8 (Top Left Wavy) -->
+    <path d="M100 60 C78 55 70 42 60 28 C72 35 82 48 100 60 Z" />
+
+    <!-- Additional diagonal rays for richness (16 rays total) -->
+    <!-- Diagonal 1 (Top Right 45deg) -->
+    <path d="M100 60 C110 50 125 40 145 45 C130 55 115 58 100 60 Z" />
+    <!-- Diagonal 2 (Bottom Right 45deg) -->
+    <path d="M100 140 C115 142 130 145 145 155 C125 160 110 150 100 140 Z" />
+    <!-- Diagonal 3 (Bottom Left 45deg) -->
+    <path d="M100 140 C90 150 75 160 55 155 C70 145 85 142 100 140 Z" />
+    <!-- Diagonal 4 (Top Left 45deg) -->
+    <path d="M100 60 C85 58 70 55 55 45 C75 40 90 50 100 60 Z" />
+
+    <!-- Interstitial thin flames -->
+    <path d="M100 60 Q112 35 120 20 Q112 42 100 60 Z" />
+    <path d="M100 140 Q112 165 120 180 Q112 158 100 140 Z" />
+    <path d="M100 140 Q88 165 80 180 Q88 158 100 140 Z" />
+    <path d="M100 60 Q88 35 80 20 Q88 42 100 60 Z" />
+    <path d="M140 100 Q165 112 180 120 Q158 112 140 100 Z" />
+    <path d="M60 100 Q35 112 20 120 Q42 112 60 100 Z" />
+    <path d="M60 100 Q35 88 20 80 Q42 88 60 100 Z" />
+    <path d="M140 100 Q165 88 180 80 Q158 88 140 100 Z" />
+  </g>
+  
+  <!-- Outer glowing ring -->
+  <circle cx="100" cy="100" r="41" fill="none" stroke="#F5B041" stroke-width="2" opacity="0.6" />
+
+  <!-- Inner Circle (Purple - matches sample image) -->
+  <circle cx="100" cy="100" r="40" fill="#B39DDB" stroke="#F5B041" stroke-width="4" />
+</svg>

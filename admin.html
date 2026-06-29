@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Control - 15 Años</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen" class="login-container">
+    <div class="login-card">
+      <h2>Acceso Privado</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1.5rem; text-align: center;">Ingresa tus credenciales para acceder al panel de invitados.</p>
+      <form id="login-form">
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label for="username">Usuario</label>
+          <input type="text" id="username" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%;">Ingresar</button>
+        <p id="login-error" style="color: var(--danger); margin-top: 1rem; text-align: center; display: none;">Credenciales incorrectas.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Dashboard (Hidden by default) -->
+  <div id="dashboard-content" class="admin-container" style="display: none;">
+    <header class="admin-header">
+      <h1>Panel de Control</h1>
+      <p>Administra todos los detalles de tu invitación interactiva.</p>
+    </header>
+    
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('tab-invitados')">Gestión de Invitados</button>
+      <button class="tab-btn" onclick="openTab('tab-itinerario')">Horarios del Itinerario</button>
+      <button class="tab-btn" onclick="openTab('tab-ajustes')">Ajustes Generales</button>
+    </div>
+
+    <!-- TAB: INVITADOS -->
+    <div id="tab-invitados" class="tab-content active">
+      <div class="admin-card">
+        <h2>Añadir Nuevo Invitado</h2>
+      <form id="add-guest-form" class="guest-form">
+        <div class="form-group">
+          <label for="guest-name">Nombre del Invitado / Familia</label>
+          <input type="text" id="guest-name" placeholder="Ej. Familia Pérez" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label for="guest-passes">Número de Pases</label>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <input type="number" id="guest-passes" min="1" max="20" value="2" style="width: 80px;" required>
+            <label style="display: flex; align-items: center; font-weight: normal; margin-bottom: 0; cursor: pointer;">
+              <input type="checkbox" id="guest-passes-free" style="margin-right: 5px;"> Libre (Familia)
+            </label>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="margin-bottom: 1rem;">Añadir a la lista</button>
+      </form>
+    </div>
+
+    <div class="admin-card">
+      <h2>Lista de Invitados (<span id="total-guests">0</span>)</h2>
+      <div class="table-responsive">
+        <table class="guests-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Pases</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="guests-tbody">
+            <!-- Guests will be injected here via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+    </div> <!-- END TAB: INVITADOS -->
+    
+    <!-- TAB: ITINERARIO -->
+    <div id="tab-itinerario" class="tab-content">
+      <div class="admin-card">
+        <h2>Horarios del Itinerario</h2>
+      <form id="itinerary-form" class="guest-form">
+        <div class="form-group" style="margin-bottom: 1rem; flex: 1 1 100%;">
+          <label for="time-ceremonia">Ceremonia Religiosa (Iglesia)</label>
+          <input type="time" id="time-ceremonia" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 1rem; flex: 1 1 100%;">
+          <label for="time-recepcion">Entrada & Recepción</label>
+          <input type="time" id="time-recepcion" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 1rem; flex: 1 1 100%;">
+          <label for="time-vals">El Vals Real</label>
+          <input type="time" id="time-vals" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 1rem; flex: 1 1 100%;">
+          <label for="time-cena">Cena / Banquete</label>
+          <input type="time" id="time-cena" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 1rem; flex: 1 1 100%;">
+          <label for="time-baile">Baile y Diversión</label>
+          <input type="time" id="time-baile" required>
+        </div>
+        <button type="submit" class="btn-primary" style="margin-top: 1rem; width: 100%;">Guardar Horarios</button>
+      </form>
+      </div>
+    </div> <!-- END TAB: ITINERARIO -->
+    
+    <!-- TAB: AJUSTES -->
+    <div id="tab-ajustes" class="tab-content">
+      <div class="admin-card">
+        <h2>Configuración de Números Telefónicos</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Ingresa el código de país (ej. 52 para México) seguido del número de 10 dígitos, sin espacios ni el signo +.</p>
+        <form id="settings-form" class="guest-form">
+          <div class="form-group" style="margin-bottom: 1rem; flex: 1 1 100%;">
+            <label for="rsvp-phone">Número para Confirmar Asistencia (RSVP)</label>
+            <input type="text" id="rsvp-phone" placeholder="Ej. 529991234567" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 1rem; flex: 1 1 100%;">
+            <label for="wishes-phone">Número para Buzón de Deseos</label>
+            <input type="text" id="wishes-phone" placeholder="Ej. 529991234567" required>
+          </div>
+          <button type="submit" class="btn-primary" style="margin-top: 1rem; width: 100%;">Guardar Ajustes</button>
+        </form>
+      </div>
+    </div> <!-- END TAB: AJUSTES -->
+    
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
